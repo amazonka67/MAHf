@@ -134,6 +134,21 @@
       line-height: 1.45;
       margin-bottom: 8px;
     }
+    
+    /* Блок "Как добраться" */
+    .directions {
+      background: #fff8e1;
+      border-left: 3px solid #ffb300;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: #5d4037;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+    .directions strong { color: #e65100; }
+    .directions i { color: #ffb300; margin-right: 4px; }
+
     .place-item .address {
       font-size: 0.75rem;
       color: #888;
@@ -256,18 +271,114 @@
     };
 
     const places = [
-      { id: "gareev_museum", name: "Музей М. Г. Гареева", category: "museum", description: "Открыт 8 июля 1992 года в центре села Верхнеяркеево. Два зала рассказывают о жизни и боевом пути лётчика-штурмовика Мусы Гареева.", address: "с. Верхнеяркеево, ул. Советская, 41", coords: [55.4458, 54.3168], searchQuery: "Музей Мусы Гареева Верхнеяркеево" },
-      { id: "gareev_monument", name: "Памятник Мусе Гарееву", category: "monument", description: "Установлен в декабре 2024 года на новом участке федеральной трассы М-12 «Восток».", address: "трасса М-12 «Восток», близ д. Илякшиде", coords: [55.4660, 54.2500], searchQuery: "Памятник Мусе Гарееву Илякшиде" },
-      { id: "memorial_bazitamak", name: "Мемориал «Скорбящая мать»", category: "monument", description: "Обелиск в селе Базитамак, посвящённый памяти погибших в Великой Отечественной войне.", address: "с. Базитамак", coords: [55.6474, 54.5361], searchQuery: "Мемориал Скорбящая мать Базитамак" },
-      { id: "andreevka_church", name: "Церковь Иоанна Предтечи", category: "temple", description: "Единственная постоянно действующая церковь на Илишевской земле. Каменный храм начали возводить в начале XIX века.", address: "с. Андреевка, ул. Советская, 45", coords: [55.6963, 54.3887], searchQuery: "Церковь Иоанна Предтечи Андреевка" },
-      { id: "tatysh_lake", name: "Озеро Татыш", category: "nature", description: "Одно из крупнейших и древнейших озёр северо-запада Башкирии, памятник природы с 1965 года.", address: "окрестности с. Старотатышево", coords: [55.7407, 54.2084] },
-      { id: "pine_forest", name: "Реликтовый сосновый бор", category: "nature", description: "Сосновый бор вдоль реки Белой у деревни Восток. Возраст некоторых деревьев превышает 150 лет.", address: "д. Восток", coords: [55.6308, 54.6341] },
-      { id: "salkyn_spring", name: "Родник «Салкын чишма»", category: "nature", description: "Известный родник с чистой, мягкой водой. Местные жители считают воду целебной. В 2015 году родник благоустроили.", address: "близ с. Урметово", coords: [55.3000, 54.2200] },
-      { id: "peter_tau", name: "Городище Петер-Тау", category: "archeology", description: "Археологический памятник середины 1-го тысячелетия до н. э. Расположен в устье реки Сюнь.", address: "окрестности д. Верхнее Юлдашево", coords: [55.6867, 54.2710] },
-      { id: "khan_cemetery", name: "Ханское кладбище", category: "archeology", description: "Старинное кладбище, связанное с легендами о ханских захоронениях.", address: "возле д. Кипчаково", coords: [55.5806, 54.0775] },
-      { id: "iteevo_sites", name: "Стоянки первобытных людей", category: "archeology", description: "Археологические памятники каменного века около села Итеево.", address: "окрестности с. Итеево", coords: [55.5226, 54.4561] },
-      { id: "yabalakovo_mausoleum", name: "Семейный мавзолей", category: "monument", description: "Историко-культурный объект в селе Ябалаково. Входит в экскурсионные маршруты по району.", address: "с. Ябалаково", coords: [55.6676, 54.2367], searchQuery: "село Ябалаково Илишевский район" },
-      { id: "minnullin_museum", name: "Музей Р. М. Миннулина", category: "museum", description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина.", address: "д. Шамметово", coords: [55.5882, 54.1265], searchQuery: "Музей Миннулина Шамметово" }
+      { 
+        id: "gareev_museum", 
+        name: "Музей М. Г. Гареева", 
+        category: "museum", 
+        description: "Открыт 8 июля 1992 года в центре села Верхнеяркеево. Два зала рассказывают о жизни и боевом пути лётчика-штурмовика Мусы Гареева.", 
+        address: "с. Верхнеяркеево, ул. Советская, 41", 
+        coords: [55.4458, 54.3168], 
+        searchQuery: "Музей Мусы Гареева Верхнеяркеево" 
+      },
+      { 
+        id: "gareev_monument", 
+        name: "Памятник Мусе Гарееву", 
+        category: "monument", 
+        description: "Установлен в декабре 2024 года на новом участке федеральной трассы М-12 «Восток».", 
+        address: "трасса М-12 «Восток», близ д. Илякшиде", 
+        coords: [55.4660, 54.2500], 
+        searchQuery: "Памятник Мусе Гарееву Илякшиде" 
+      },
+      { 
+        id: "memorial_bazitamak", 
+        name: "Мемориал «Скорбящая мать»", 
+        category: "monument", 
+        description: "Обелиск в селе Базитамак, посвящённый памяти погибших в Великой Отечественной войне.", 
+        address: "с. Базитамак", 
+        coords: [55.6474, 54.5361], 
+        searchQuery: "Мемориал Скорбящая мать Базитамак" 
+      },
+      { 
+        id: "andreevka_church", 
+        name: "Церковь Иоанна Предтечи", 
+        category: "temple", 
+        description: "Единственная постоянно действующая церковь на Илишевской земле. Каменный храм начали возводить в начале XIX века.", 
+        address: "с. Андреевка, ул. Советская, 45", 
+        coords: [55.6963, 54.3887], 
+        searchQuery: "Церковь Иоанна Предтечи Андреевка" 
+      },
+      { 
+        id: "tatysh_lake", 
+        name: "Озеро Татыш", 
+        category: "nature", 
+        description: "Одно из крупнейших и древнейших озёр северо-запада Башкирии, памятник природы с 1965 года.", 
+        address: "окрестности с. Старотатышево", 
+        coords: [55.7407, 54.2084], 
+        searchQuery: "Озеро Татыш Старотатышево" // Оно есть на картах
+      },
+      { 
+        id: "pine_forest", 
+        name: "Реликтовый сосновый бор", 
+        category: "nature", 
+        description: "Сосновый бор вдоль реки Белой у деревни Восток. Возраст некоторых деревьев превышает 150 лет.", 
+        address: "д. Восток", 
+        coords: [55.6308, 54.6341],
+        directions: "Доехать до деревни Восток. Бор находится сразу за околицей деревни вдоль берега реки."
+      },
+      { 
+        id: "salkyn_spring", 
+        name: "Родник «Салкын чишма»", 
+        category: "nature", 
+        description: "Известный родник с чистой, мягкой водой. Местные жители считают воду целебной. В 2015 году родник благоустроили.", 
+        address: "близ с. Урметово", 
+        coords: [55.3000, 54.2200],
+        searchQuery: "Родник Салкын чишма Урметово" // Есть на картах
+      },
+      { 
+        id: "peter_tau", 
+        name: "Городище Петер-Тау", 
+        category: "archeology", 
+        description: "Археологический памятник середины 1-го тысячелетия до н. э. Расположен в устье реки Сюнь.", 
+        address: "окрестности д. Верхнее Юлдашево", 
+        coords: [55.6867, 54.2710],
+        directions: "Доехать до деревни Верхнее Юлдашево. Далее двигаться в сторону устья реки Сюнь (около 2,5 км по грунтовой дороге)."
+      },
+      { 
+        id: "khan_cemetery", 
+        name: "Ханское кладбище", 
+        category: "archeology", 
+        description: "Старинное кладбище, связанное с легендами о ханских захоронениях.", 
+        address: "возле д. Кипчаково", 
+        coords: [55.5806, 54.0775],
+        directions: "Доехать до деревни Кипчаково. Кладбище находится на старом погосте возле деревни, спросите местных."
+      },
+      { 
+        id: "iteevo_sites", 
+        name: "Стоянки первобытных людей", 
+        category: "archeology", 
+        description: "Археологические памятники каменного века около села Итеево.", 
+        address: "окрестности с. Итеево", 
+        coords: [55.5226, 54.4561],
+        directions: "Доехать до села Итеево. Памятники расположены на окраине села, поверните на грунтовую дорогу в сторону реки."
+      },
+      { 
+        id: "yabalakovo_mausoleum", 
+        name: "Семейный мавзолей", 
+        category: "monument", 
+        description: "Историко-культурный объект в селе Ябалаково. Входит в экскурсионные маршруты по району.", 
+        address: "с. Ябалаково", 
+        coords: [55.6676, 54.2367], 
+        searchQuery: "село Ябалаково Илишевский район" 
+      },
+      { 
+        id: "minnullin_museum", 
+        name: "Музей Р. М. Миннулина", 
+        category: "museum", 
+        description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина.", 
+        address: "д. Шамметово", 
+        coords: [55.5882, 54.1265], 
+        searchQuery: "Музей Миннулина Шамметово" 
+      }
     ];
 
     const map = L.map('map').setView([55.6, 54.3], 10);
@@ -294,19 +405,16 @@
       updateUI();
     }
 
-    // ИСПРАВЛЕННАЯ ФУНКЦИЯ МАРШРУТА
+    // ОБНОВЛЕННАЯ ФУНКЦИЯ МАРШРУТА
     function getRouteLink(place) {
-      const lat = place.coords[0];
-      const lon = place.coords[1];
-      const nameQuery = encodeURIComponent(place.name);
+      // Если есть searchQuery (озеро Татыш, родник Салкын чишма) — ищем по названию
+      if (place.searchQuery) {
+        const encodedQuery = encodeURIComponent(place.searchQuery);
+        return `https://yandex.ru/maps/?text=${encodedQuery}&rtext=~${place.coords[0]},${place.coords[1]}&rtt=auto`;
+      }
       
-      if (place.category === 'archeology' || place.category === 'nature') {
-        return `https://yandex.ru/maps/?text=${nameQuery}&pt=${lon},${lat}&rtext=~${lat},${lon}&rtt=auto`;
-      } 
-      
-      const query = place.searchQuery ? place.searchQuery : place.name;
-      const encodedQuery = encodeURIComponent(query);
-      return `https://yandex.ru/maps/?text=${encodedQuery}&rtext=~${lat},${lon}&rtt=auto`;
+      // Если searchQuery нет (дикая природа, археология) — ведем до координат села
+      return `https://yandex.ru/maps/?rtext=~${place.coords[0]},${place.coords[1]}&rtt=auto`;
     }
 
     places.forEach((place) => {
@@ -337,6 +445,12 @@
           </button>
         `;
 
+        const directionsHtml = place.directions ? `
+          <div class="directions">
+            <i class="fa-solid fa-circle-info"></i> <strong>Как добраться:</strong> ${place.directions}
+          </div>
+        ` : '';
+
         markers[index].bindPopup(`
           <span style="background:${cat.color}; color:#fff; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
             ${cat.label}
@@ -344,6 +458,7 @@
           <strong>${place.name}</strong>
           <em style="color:#888; font-style:normal; font-size:0.82rem;">${place.address}</em><br><br>
           ${place.description}
+          ${directionsHtml}
           <div class="actions-row">
             <a href="${routeLink}" target="_blank" class="route-btn"><i class="fa-solid fa-route"></i> Маршрут</a>
             ${visitBtnHtml}
@@ -410,12 +525,19 @@
         item.className = `place-item ${isVisited ? 'visited' : ''}`;
         item.style.borderLeftColor = isVisited ? '#27ae60' : cat.color;
         
+        const directionsHtml = place.directions ? `
+          <div class="directions">
+            <i class="fa-solid fa-circle-info"></i> <strong>Как добраться:</strong> ${place.directions}
+          </div>
+        ` : '';
+
         item.innerHTML = `
           <span class="category-tag" style="background:${cat.color};">
             <i class="fa-solid ${cat.icon}"></i> ${cat.label}
           </span>
           <h3>${place.name}</h3>
           <p>${place.description.substring(0, 100)}…</p>
+          ${directionsHtml}
           <div class="address"><i class="fa-solid fa-location-dot"></i> ${place.address}</div>
           
           <div class="actions-row">
