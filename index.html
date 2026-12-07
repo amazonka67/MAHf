@@ -294,17 +294,16 @@
       updateUI();
     }
 
-    // НОВАЯ ФУНКЦИЯ МАРШРУТА (Исправленная)
+    // ИСПРАВЛЕННАЯ ФУНКЦИЯ МАРШРУТА
     function getRouteLink(place) {
       const lat = place.coords[0];
       const lon = place.coords[1];
+      const nameQuery = encodeURIComponent(place.name);
       
-      // Если это Природа или Археология — используем text с координатами
       if (place.category === 'archeology' || place.category === 'nature') {
-        return `https://yandex.ru/maps/?text=${lat},${lon}&rtext=~${lat},${lon}&rtt=auto`;
+        return `https://yandex.ru/maps/?text=${nameQuery}&pt=${lon},${lat}&rtext=~${lat},${lon}&rtt=auto`;
       } 
       
-      // Для музеев, памятников и храмов — ищем по названию
       const query = place.searchQuery ? place.searchQuery : place.name;
       const encodedQuery = encodeURIComponent(query);
       return `https://yandex.ru/maps/?text=${encodedQuery}&rtext=~${lat},${lon}&rtt=auto`;
