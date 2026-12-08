@@ -3,576 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Достопримечательности Илишевского района</title>
-
+  <title>Презентация: Веб-гид Илишевского района</title>
+  
+  <!-- Шрифт -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Иконки -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Библиотека для презентаций (Reveal.js) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/simple.min.css" id="theme">
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-      display: flex;
-      height: 100vh;
-      color: #1a1a1a;
-      background: #f0f2f5;
-    }
-    #sidebar {
-      width: 400px;
-      background: #fff;
-      border-right: 1px solid #e0e0e0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      z-index: 10;
-    }
-    #sidebar h1 {
-      font-size: 1.15rem;
-      padding: 18px 20px;
-      background: linear-gradient(135deg, #1e3a5f, #2c5282);
-      color: #fff;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    body { font-family: 'Manrope', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: 'Manrope', sans-serif; text-transform: none; font-weight: 800; }
+    .reveal h1 { font-size: 2.5em; color: #1e3a5f; line-height: 1.2; }
+    .reveal h2 { font-size: 1.8em; color: #1e3a5f; margin-bottom: 30px; }
+    .reveal p, .reveal li { font-size: 0.9em; color: #333; line-height: 1.5; }
     
-    /* СТРОКА ПРОГРЕССА */
-    #progress-bar {
-      background: #eef1f5;
-      padding: 10px 15px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #555;
-      border-bottom: 1px solid #ddd;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    #progress-count { color: #27ae60; font-weight: 800; }
-
-    #filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px;
-      border-bottom: 1px solid #eee;
-      background: #fafafa;
-    }
-    .filter-chip {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border: 1.5px solid transparent;
-      border-radius: 20px;
-      background: #eef1f5;
-      color: #555;
-      cursor: pointer;
-      transition: 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .filter-chip:hover { background: #e0e5ec; }
-    .filter-chip.active {
-      background: #1e3a5f;
-      color: #fff;
-      border-color: #1e3a5f;
-    }
-    #places-list { flex: 1; overflow-y: auto; padding: 10px; }
+    .highlight { color: #e67e22; font-weight: bold; }
+    .blue-text { color: #2980b9; font-weight: bold; }
     
-    /* КАРТОЧКА МЕСТА */
-    .place-item {
-      background: #fff;
-      border: 1px solid #eee;
-      border-left: 4px solid #ccc;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    .place-item:hover {
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      transform: translateX(3px);
-    }
+    .reveal ul { display: block; margin-left: 2em; }
+    .reveal li { margin-bottom: 15px; }
     
-    /* СТИЛЬ ДЛЯ ПОСЕЩЕННЫХ */
-    .place-item.visited {
-      opacity: 0.6;
-      background: #f9fdfa;
-      border-color: #27ae60;
-    }
-    .place-item.visited h3 { color: #27ae60; text-decoration: line-through; }
-
-    .place-item .category-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-    }
-    .place-item h3 {
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-      color: #1a1a1a;
-      font-weight: 700;
-      line-height: 1.3;
-      transition: 0.2s;
-    }
-    .place-item p {
-      font-size: 0.82rem;
-      color: #555;
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-    .place-item .address {
-      font-size: 0.75rem;
-      color: #888;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* КНОПКИ В КАРТОЧКЕ */
-    .actions-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .icon-box { font-size: 3em; color: #1e3a5f; margin: 20px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .title-sub { font-size: 0.6em; color: #666; margin-top: 20px; font-weight: 600; }
     
-    .route-btn, .visit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #eef1f5;
-      color: #1e3a5f;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.2s;
-      border: 1px solid #d1d9e0;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .route-btn:hover { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
-    
-    /* Стиль кнопки "Я был здесь" */
-    .visit-btn:hover { background: #27ae60; color: #fff; border-color: #27ae60; }
-    .visit-btn.active {
-      background: #27ae60;
-      color: #fff;
-      border-color: #27ae60;
-    }
-
-    #map-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    
-    #map { flex: 1; width: 100%; }
-    
-    .leaflet-popup-content { font-family: 'Manrope', sans-serif; font-size: 0.88rem; line-height: 1.45; }
-    .leaflet-popup-content strong { font-size: 1rem; display: block; margin-top: 8px; }
-
-    #map-toggle {
-      display: none;
-      background: #1e3a5f;
-      color: #fff;
-      height: 50px;
-      flex-shrink: 0;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      border-radius: 16px 16px 0 0;
-      user-select: none;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      z-index: 1001;
-    }
-
-    @media (max-width: 700px) {
-      body { flex-direction: column; height: 100vh; overflow: hidden; }
-      #sidebar { width: 100%; flex: 1; border-right: none; }
-      #map-container {
-        flex: none; 
-        height: 50px;
-        transition: height 0.3s ease-in-out;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        border-radius: 16px 16px 0 0;
-        box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
-        background: #fff;
-        overflow: hidden;
-      }
-      #map-container.expanded { height: 60vh; }
-      #map-toggle { display: flex; }
-      #sidebar h1 { font-size: 1rem; padding: 12px 15px; }
-      #filters { padding: 8px; }
-      .place-item { padding: 12px; }
-    }
+    /* Стили для иконок технологий */
+    .tech-icons { display: flex; justify-content: space-around; margin-top: 30px; font-size: 0.8em; font-weight: bold; color: #555; }
+    .tech-icons i { font-size: 3em; margin-bottom: 10px; display: block; }
   </style>
 </head>
 <body>
-  <div id="sidebar">
-    <h1><i class="fa-solid fa-map-location-dot"></i> Илишевский район</h1>
-    
-    <!-- Счетчик посещений -->
-    <div id="progress-bar">
-      <span>Мой прогресс:</span>
-      <span>Посещено <span id="progress-count">0</span> из <span id="progress-total">0</span></span>
-    </div>
+  <div class="reveal">
+    <div class="slides">
 
-    <div id="filters"></div>
-    <div id="places-list"></div>
+      <!-- СЛАЙД 1: Титульный -->
+      <section>
+        <div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h1>Интерактивный веб-гид<br>«Достопримечательности Илишевского района»</h1>
+        <p class="title-sub">Проект по созданию цифровой туристической карты</p>
+        <p style="margin-top: 50px; font-size: 0.6em;">Автор: <strong>[Твое Имя и Фамилия]</strong></p>
+      </section>
+
+      <!-- СЛАЙД 2: Проблема -->
+      <section>
+        <h2>Актуальность проекта</h2>
+        <div class="grid-2">
+          <div style="text-align: left;">
+            <p>❌ Навигаторы часто не знают о местных исторических объектах (городищах, родниках, памятниках).</p>
+            <p>❌ Бумажные путеводители устарели и неудобны в использовании.</p>
+            <p>❌ Туристам и местным жителям сложно быстро найти информацию о том, куда поехать.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-location-crosshairs" style="font-size: 8em; color: #e74c3c; opacity: 0.5;"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 3: Цель и задачи -->
+      <section>
+        <h2>Цель и задачи</h2>
+        <p style="color: #2980b9; font-weight: bold; margin-bottom: 20px;">Цель: Создать удобный цифровой гид для туристов и жителей района.</p>
+        <ul>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Собрать исторические данные и точные координаты 12 объектов.</li>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Разработать дизайн и интерфейс интерактивной карты.</li>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Внедрить систему фильтрации и построения маршрутов.</li>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Адаптировать приложение под мобильные телефоны.</li>
+        </ul>
+      </section>
+
+      <!-- СЛАЙД 4: Что умеет приложение -->
+      <section>
+        <h2>Функционал приложения</h2>
+        <p>Сайт объединяет <span class="highlight">12 ключевых мест</span>: от музея М. Гареева до городища Петер-Тау.</p>
+        <div style="background: #f5f5f5; padding: 20px; border-radius: 15px; margin-top: 20px;">
+          <p style="margin-bottom: 10px;"><strong>Удобная навигация по категориям:</strong></p>
+          <span style="color: #8e44ad; font-weight: bold;">🏛 Музеи</span> | 
+          <span style="color: #e67e22; font-weight: bold;">🗿 Памятники</span> | 
+          <span style="color: #27ae60; font-weight: bold;">🌳 Природа</span> | 
+          <span style="color: #2980b9; font-weight: bold;">⛪ Храмы</span> | 
+          <span style="color: #8b4513; font-weight: bold;">⛏ Археология</span>
+          <p style="margin-top: 15px; font-size: 0.8em;">Нажав на кнопку фильтра, пользователь оставляет на карте только нужные объекты.</p>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 5: Умная карта и навигация -->
+      <section>
+        <h2>Навигация в один клик</h2>
+        <div class="grid-2">
+          <div style="text-align: left;">
+            <p>📍 Кнопка <strong>«Построить маршрут»</strong> открывает Яндекс.Карты, где маршрут уже проложен от текущего местоположения пользователя.</p>
+            <p>🌲 Для «диких» мест (городищ в лесу) маршрут строится до ближайшего села, а в карточке выдается <strong>текстовая инструкция</strong>, как пройти дальше.</p>
+            <p>🏢 Для известных объектов зашиты точные ссылки, чтобы навигатор не ошибался.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-route" style="font-size: 8em; color: #27ae60; opacity: 0.7;"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 6: Геймификация и Мобильность -->
+      <section>
+        <h2>Геймификация и мобильность</h2>
+        <div class="grid-2">
+          <div style="text-align: left;">
+            <p>🏆 <strong>Кнопка «Я здесь был»</strong>: сайт запоминает посещенные места и показывает прогресс вверху экрана (например, «Посещено 3 из 12»).</p>
+            <p>📱 <strong>Удобно для смартфонов</strong>: чтобы карта не закрывала экран, на телефоне она сворачивается в нижнюю панель и открывается по клику.</p>
+            <p>🔋 Работает без скачивания приложений.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-mobile-screen-button" style="font-size: 8em; color: #2980b9; opacity: 0.7;"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 7: Итоги и технологии -->
+      <section>
+        <h1 style="font-size: 2em;">Итоги проекта</h1>
+        
+        <div class="tech-icons">
+          <div><i class="fa-brands fa-html5" style="color: #e34f26;"></i>HTML5</div>
+          <div><i class="fa-brands fa-css3-alt" style="color: #264de4;"></i>CSS3</div>
+          <div><i class="fa-brands fa-js" style="color: #f7df1e;"></i>JS</div>
+          <div><i class="fa-solid fa-map" style="color: #2980b9;"></i>Leaflet</div>
+        </div>
+
+        <p style="margin-top: 40px;">Сайт работает 24/7 и доступен по ссылке:</p>
+        <p style="font-size: 0.6em; word-break: break-all; color: #2980b9;">
+          https://amazonka67.github.io/MAHf/
+        </p>
+        
+        <div style="margin-top: 30px;">
+          <p><strong>Планы на развитие:</strong></p>
+          <p style="font-size: 0.7em;">Добавление системы отзывов и масштабирование проекта на все районы Республики Башкортостан.</p>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.8em; font-weight: bold; color: #1e3a5f;">Спасибо за внимание!</p>
+      </section>
+
+    </div>
   </div>
 
-  <div id="map-container">
-    <div id="map-toggle">
-      <i class="fa-solid fa-chevron-up" id="toggle-icon"></i>
-      <span>Показать карту</span>
-    </div>
-    <div id="map"></div>
-  </div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Скрипты для работы презентации -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
   <script>
-    const categories = {
-      museum:     { label: 'Музеи',      color: '#8e44ad', icon: 'fa-landmark' },
-      monument:   { label: 'Памятники',  color: '#e67e22', icon: 'fa-monument' },
-      nature:     { label: 'Природа',    color: '#27ae60', icon: 'fa-tree' },
-      temple:     { label: 'Храмы',      color: '#2980b9', icon: 'fa-church' },
-      archeology: { label: 'Археология', color: #8b4513, icon: 'fa-shovel' }
-    };
-
-    const places = [
-      {
-        id: "gareev_museum", // Уникальный ID для сохранения
-        name: "Музей дважды Героя Советского Союза М. Г. Гареева",
-        category: "museum",
-        description: "Открыт 8 июля 1992 года в центре села Верхнеяркеево. Два зала рассказывают о жизни и боевом пути лётчика-штурмовика Мусы Гареева. Перед зданием — бронзовый бюст героя.",
-        address: "с. Верхнеяркеево, ул. Советская, 41",
-        coords: [55.4458, 54.3168],
-        searchQuery: "Музей Мусы Гареева Верхнеяркеево"
-      },
-      {
-        id: "gareev_monument",
-        name: "Памятник Мусе Гарееву",
-        category: "monument",
-        description: "Установлен в декабре 2024 года на новом участке федеральной трассы М-12 «Восток», недалеко от родной деревни героя — Илякшиде. Четырёхметровая бронзовая фигура лётчика на 11-метровой стеле, символизирующей взлёт.",
-        address: "трасса М-12 «Восток», близ д. Илякшиде",
-        coords: [55.4660, 54.2500],
-        searchQuery: "Памятник Мусе Гарееву Илякшиде"
-      },
-      {
-        id: "memorial_bazitamak",
-        name: "Мемориал «Скорбящая мать»",
-        category: "monument",
-        description: "Обелиск в селе Базитамак, посвящённый памяти погибших в Великой Отечественной войне.",
-        address: "с. Базитамак",
-        coords: [55.6474, 54.5361],
-        searchQuery: "Мемориал Скорбящая мать Базитамак"
-      },
-      {
-        id: "andreevka_church",
-        name: "Церковь Иоанна Предтечи",
-        category: "temple",
-        description: "Единственная постоянно действующая церковь на Илишевской земле. Каменный храм в честь Усекновения главы Иоанна Предтечи начали возводить в начале XIX века.",
-        address: "с. Андреевка, ул. Советская, 45",
-        coords: [55.6963, 54.3887],
-        searchQuery: "Церковь Иоанна Предтечи Андреевка"
-      },
-      {
-        id: "tatysh_lake",
-        name: "Озеро Татыш",
-        category: "nature",
-        description: "Одно из крупнейших и древнейших озёр северо-запада Башкирии, памятник природы с 1965 года. Занесено в Красную книгу Республики Башкортостан.",
-        address: "окрестности с. Старотатышево",
-        coords: [55.7407, 54.2084],
-        searchQuery: "Озеро Татыш Старотатышево"
-      },
-      {
-        id: "pine_forest",
-        name: "Реликтовый сосновый бор",
-        category: "nature",
-        description: "Сосновый бор вдоль реки Белой у деревни Восток. Возраст некоторых деревьев превышает 150 лет. Один из значимых памятников природы района.",
-        address: "д. Восток",
-        coords: [55.6308, 54.6341],
-        searchQuery: "деревня Восток Илишевский район"
-      },
-      {
-        id: "salkyn_spring",
-        name: "Родник «Салкын чишма» (Холодный родник)",
-        category: "nature",
-        description: "Известный родник с чистой, мягкой водой, богатой минералами. Местные жители считают воду целебной. В 2015 году родник благоустроили: лестницы, мостик, купальни, беседка и освещение.",
-        address: "близ с. Урметово",
-        coords: [55.3000, 54.2200],
-        searchQuery: "Родник Салкын чишма Урметово"
-      },
-      {
-        id: "peter_tau",
-        name: "Городище Петер-Тау (Юлдашевское)",
-        category: "archeology",
-        description: "Археологический памятник середины 1-го тысячелетия до н. э. — начала н. э. Расположен в устье реки Сюнь, в 2,5–3 км от деревни Верхнее Юлдашево. Открыто в 1894 году.",
-        address: "окрестности д. Верхнее Юлдашево",
-        coords: [55.6867, 54.2710]
-      },
-      {
-        id: "khan_cemetery",
-        name: "Ханское кладбище «Хан зыяраты»",
-        category: "archeology",
-        description: "Старинное кладбище, связанное с легендами о ханских захоронениях. Находится возле деревни Кипчаково.",
-        address: "возле д. Кипчаково",
-        coords: [55.5806, 54.0775]
-      },
-      {
-        id: "iteevo_sites",
-        name: "Стоянки первобытных людей",
-        category: "archeology",
-        description: "Археологические памятники каменного века около села Итеево. Свидетельствуют о древнейшем заселении территории района.",
-        address: "окрестности с. Итеево",
-        coords: [55.5226, 54.4561]
-      },
-      {
-        id: "yabalakovo_mausoleum",
-        name: "Семейный мавзолей",
-        category: "monument",
-        description: "Историко-культурный объект в селе Ябалаково. Входит в экскурсионные маршруты по району.",
-        address: "с. Ябалаково",
-        coords: [55.6676, 54.2367],
-        searchQuery: "село Ябалаково Илишевский район"
-      },
-      {
-        id: "minnullin_museum",
-        name: "Музей поэта Р. М. Миннулина",
-        category: "museum",
-        description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина, расположен на его родине — в деревне Шамметово.",
-        address: "д. Шамметово",
-        coords: [55.5882, 54.1265],
-        searchQuery: "Музей Миннулина Шамметово"
-      }
-    ];
-
-    const map = L.map('map').setView([55.6, 54.3], 10);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors',
-      maxZoom: 19
-    }).addTo(map);
-
-    const markers = [];
-
-    // ФУНКЦИИ ДЛЯ РАБОТЫ С ПАМЯТЬЮ БРАУЗЕРА (localStorage)
-    function getVisited() {
-      const saved = localStorage.getItem('visitedPlaces');
-      return saved ? JSON.parse(saved) : [];
-    }
-
-    function toggleVisited(id) {
-      let visited = getVisited();
-      if (visited.includes(id)) {
-        visited = visited.filter(v => v !== id); // Удаляем, если уже есть
-      } else {
-        visited.push(id); // Добавляем
-      }
-      localStorage.setItem('visitedPlaces', JSON.stringify(visited));
-      updateUI(); // Обновляем интерфейс
-    }
-
-    function getRouteLink(place) {
-      if (place.category === 'archeology') {
-        return `https://yandex.ru/maps/?rtext=~${place.coords[0]},${place.coords[1]}&rtt=auto`;
-      } 
-      const query = place.searchQuery ? place.searchQuery : place.name;
-      const encodedQuery = encodeURIComponent(query);
-      return `https://yandex.ru/maps/?text=${encodedQuery}&rtext=~${place.coords[0]},${place.coords[1]}&rtt=auto`;
-    }
-
-    // СОЗДАНИЕ МАРКЕРОВ НА КАРТЕ
-    places.forEach((place) => {
-      const cat = categories[place.category];
-      const routeLink = getRouteLink(place);
-
-      const marker = L.circleMarker(place.coords, {
-        radius: 9,
-        fillColor: cat.color,
-        color: '#ffffff',
-        weight: 2.5,
-        opacity: 1,
-        fillOpacity: 0.95
-      }).addTo(map);
-      
-      markers.push(marker);
+    Reveal.initialize({
+      hash: true,          // Позволяет листать по ссылке
+      transition: 'slide', // Анимация перелистывания
+      controls: true,      // Показывать стрелочки в углу
+      progress: true,      // Показывать полоску прогресса внизу
+      center: true,        // Центрировать текст на слайде
+      slideNumber: true    // Показывать номер слайда
     });
-
-    // ОБНОВЛЕНИЕ ИНТЕРФЕЙСА (Карта, попапы, список)
-    function updateUI() {
-      const visited = getVisited();
-      
-      // 1. Обновляем попапы на карте
-      places.forEach((place, index) => {
-        const cat = categories[place.category];
-        const routeLink = getRouteLink(place);
-        const isVisited = visited.includes(place.id);
-        
-        const visitBtnHtml = `
-          <button class="visit-btn ${isVisited ? 'active' : ''}" onclick="event.stopPropagation(); toggleVisited('${place.id}')">
-            <i class="fa-solid ${isVisited ? 'fa-check' : 'fa-flag'}"></i> 
-            ${isVisited ? 'Посещено!' : 'Я здесь был'}
-          </button>
-        `;
-
-        markers[index].bindPopup(`
-          <span style="background:${cat.color}; color:#fff; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
-            ${cat.label}
-          </span>
-          <strong>${place.name}</strong>
-          <em style="color:#888; font-style:normal; font-size:0.82rem;">${place.address}</em><br><br>
-          ${place.description}
-          <div class="actions-row">
-            <a href="${routeLink}" target="_blank" class="route-btn"><i class="fa-solid fa-route"></i> Маршрут</a>
-            ${visitBtnHtml}
-          </div>
-        `);
-      });
-
-      // 2. Обновляем счетчик прогресса
-      document.getElementById('progress-count').innerText = visited.length;
-      document.getElementById('progress-total').innerText = places.length;
-
-      // 3. Перерисовываем список
-      renderList();
-    }
-
-    // ОТРИСОВКА СПИСКА
-    const filtersEl = document.getElementById('filters');
-    const listEl = document.getElementById('places-list');
-    let activeFilter = 'all';
-
-    function createChip(filterKey, label, color, icon) {
-      const chip = document.createElement('button');
-      chip.className = 'filter-chip';
-      chip.dataset.filter = filterKey;
-      if (color) chip.style.setProperty('--chip-color', color);
-      chip.innerHTML = filterKey === 'all'
-        ? '<i class="fa-solid fa-layer-group"></i> Все'
-        : `<i class="fa-solid ${icon}"></i> ${label}`;
-      chip.addEventListener('click', () => applyFilter(filterKey));
-      filtersEl.appendChild(chip);
-    }
-
-    createChip('all', 'Все', null, null);
-    Object.entries(categories).forEach(([key, cat]) => {
-      createChip(key, cat.label, cat.color, cat.icon);
-    });
-
-    function applyFilter(filter) {
-      activeFilter = filter;
-      document.querySelectorAll('.filter-chip').forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.filter === filter);
-      });
-
-      markers.forEach((marker, index) => {
-        const place = places[index];
-        const shouldShow = filter === 'all' || place.category === filter;
-        if (shouldShow) {
-          if (!map.hasLayer(marker)) marker.addTo(map);
-        } else {
-          if (map.hasLayer(marker)) map.removeLayer(marker);
-        }
-      });
-      renderList();
-    }
-
-    function renderList() {
-      listEl.innerHTML = '';
-      const visited = getVisited();
-
-      places.forEach((place, index) => {
-        if (activeFilter !== 'all' && place.category !== activeFilter) return;
-
-        const cat = categories[place.category];
-        const routeLink = getRouteLink(place);
-        const isVisited = visited.includes(place.id);
-        
-        const item = document.createElement('div');
-        item.className = `place-item ${isVisited ? 'visited' : ''}`;
-        item.style.borderLeftColor = isVisited ? '#27ae60' : cat.color;
-        
-        item.innerHTML = `
-          <span class="category-tag" style="background:${cat.color};">
-            <i class="fa-solid ${cat.icon}"></i> ${cat.label}
-          </span>
-          <h3>${place.name}</h3>
-          <p>${place.description.substring(0, 100)}…</p>
-          <div class="address"><i class="fa-solid fa-location-dot"></i> ${place.address}</div>
-          
-          <div class="actions-row">
-             <a href="${routeLink}" target="_blank" class="route-btn" onclick="event.stopPropagation();">
-               <i class="fa-solid fa-route"></i> Маршрут
-             </a>
-             <button class="visit-btn ${isVisited ? 'active' : ''}" onclick="event.stopPropagation(); toggleVisited('${place.id}')">
-               <i class="fa-solid ${isVisited ? 'fa-check' : 'fa-flag'}"></i> 
-               ${isVisited ? 'Посещено' : 'Я здесь был'}
-             </button>
-          </div>
-        `;
-
-        item.addEventListener('click', () => {
-          map.setView(place.coords, 14);
-          markers[index].openPopup();
-          
-          if (window.innerWidth <= 700) {
-            const mapContainer = document.getElementById('map-container');
-            mapContainer.classList.add('expanded');
-            document.querySelector('#map-toggle span').innerText = 'Скрыть карту';
-            document.querySelector('#toggle-icon').className = 'fa-solid fa-chevron-down';
-            setTimeout(() => map.invalidateSize(), 350);
-          }
-        });
-
-        listEl.appendChild(item);
-      });
-    }
-
-    // Инициализация при загрузке
-    updateUI();
-    
-    const mapToggle = document.getElementById('map-toggle');
-    const mapContainer = document.getElementById('map-container');
-    
-    mapToggle.addEventListener('click', () => {
-      mapContainer.classList.toggle('expanded');
-      const isExpanded = mapContainer.classList.contains('expanded');
-      const icon = document.getElementById('toggle-icon');
-      const text = mapToggle.querySelector('span');
-      
-      if (isExpanded) {
-        text.innerText = 'Скрыть карту';
-        icon.className = 'fa-solid fa-chevron-down';
-      } else {
-        text.innerText = 'Показать карту';
-        icon.className = 'fa-solid fa-chevron-up';
-      }
-      setTimeout(() => map.invalidateSize(), 350); 
-    });
-
-    setTimeout(() => map.invalidateSize(), 100);
   </script>
 </body>
 </html>
