@@ -34,6 +34,12 @@
     
     .tech-icons { display: flex; justify-content: space-around; margin-top: 20px; font-size: 0.8em; font-weight: bold; color: #555; }
     .tech-icons i { font-size: 3em; margin-bottom: 10px; display: block; }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; }
+      .reveal .slides section { page-break-after: always !important; page-break-inside: avoid !important; height: 100vh !important; width: 100vw !important; }
+    }
   </style>
 </head>
 <body>
@@ -66,14 +72,21 @@
         </div>
       </section>
 
-      <!-- СЛАЙД 3: Цель и задачи -->
+      <!-- СЛАЙД 3: Гипотеза, цель и задачи -->
       <section>
-        <h2>Цель и задачи</h2>
-        <p style="color: #2980b9; font-weight: bold; margin-bottom: 15px;">Цель: Создать удобный цифровой гид для туристов и жителей района.</p>
+        <h2>Гипотеза, цель и задачи</h2>
+        
+        <div style="background: #fff8e1; border-left: 4px solid #ffb300; padding: 15px; margin-bottom: 20px; border-radius: 5px; text-align: left;">
+          <p style="font-size: 0.8em; color: #5d4037; margin: 0;">
+            <strong>Гипотеза:</strong> Объединение достопримечательностей на одной карте с навигацией и аудиогидом повысит интерес туристов к району.
+          </p>
+        </div>
+
+        <p style="color: #2980b9; font-weight: bold; margin-bottom: 15px;">Цель: Создать удобный цифровой гид для туристов и жителей.</p>
         <ul>
-          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Собрать исторические данные и точные координаты 12 объектов.</li>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Собрать исторические данные и координаты 12 объектов.</li>
           <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Разработать дизайн и интерфейс интерактивной карты.</li>
-          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Внедрить систему фильтрации и построения маршрутов.</li>
+          <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Внедрить систему маршрутов и геолокации.</li>
           <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Адаптировать приложение под мобильные телефоны.</li>
         </ul>
       </section>
@@ -100,7 +113,7 @@
           <div style="text-align: left;">
             <p>📍 Кнопка <strong>«Маршрут»</strong> открывает Яндекс.Карты с готовым путем от вашего местоположения.</p>
             <p>🌲 Для «диких» мест маршрут строится до ближайшего села, а в карточке выдается <strong>текстовая инструкция</strong>.</p>
-            <p>🏢 Для сложных объектов зашиты точные ссылки на организации.</p>
+            <p>🏢 Для известных объектов зашиты точные ссылки на организации.</p>
           </div>
           <div>
             <i class="fa-solid fa-route" style="font-size: 6em; color: #27ae60; opacity: 0.7;"></i>
@@ -108,13 +121,28 @@
         </div>
       </section>
 
-      <!-- СЛАЙД 6: Геймификация и Мобильность -->
+      <!-- СЛАЙД 6: Аудиогид и Геолокация (НОВЫЙ) -->
+      <section>
+        <h2>Аудиогид и геолокация</h2>
+        <div class="grid-2">
+          <div style="text-align: left;">
+            <p>🎧 <strong>Аудиогид</strong>: встроенный синтезатор речи читает описание достопримечательности. Удобно для туристов в дороге.</p>
+            <p>📍 <strong>Кнопка «Где я»</strong>: определяет реальное местоположение пользователя по GPS и показывает его на карте.</p>
+            <p>⚡ Работает без установки сторонних приложений.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-headphones-simple" style="font-size: 6em; color: #e67e22; opacity: 0.7;"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 7: Геймификация и Мобильность -->
       <section>
         <h2>Геймификация и мобильность</h2>
         <div class="grid-2">
           <div style="text-align: left;">
             <p>🏆 <strong>Кнопка «Я здесь был»</strong>: сохранение прогресса посещений вверху экрана.</p>
-            <p>📱 <strong>Мобильность</strong>: на телефоне карта сворачивается в нижнюю панель, чтобы не мешать чтению.</p>
+            <p>📱 <strong>Мобильность</strong>: на телефоне карта сворачивается в нижнюю панель. Всплывающие окна подстраиваются под экран.</p>
             <p>🔋 Не требует установки приложений.</p>
           </div>
           <div>
@@ -123,7 +151,7 @@
         </div>
       </section>
 
-      <!-- СЛАЙД 7: Итоги и технологии -->
+      <!-- СЛАЙД 8: Итоги и технологии -->
       <section>
         <h1 style="font-size: 1.8em;">Итоги проекта</h1>
         
@@ -134,17 +162,17 @@
           <div><i class="fa-solid fa-map" style="color: #2980b9;"></i>Leaflet</div>
         </div>
 
-        <p style="margin-top: 30px;">Сайт доступен по ссылке:</p>
+        <p style="margin-top: 25px;">Сайт доступен по ссылке:</p>
         <p style="font-size: 0.6em; word-break: break-all; color: #2980b9;">
           https://amazonka67.github.io/MAHf/
         </p>
         
-        <div style="margin-top: 20px;">
+        <div style="margin-top: 15px;">
           <p style="font-size: 0.9em;"><strong>Планы на развитие:</strong></p>
           <p style="font-size: 0.75em;">Добавление отзывов и масштабирование на все районы Башкортостана.</p>
         </div>
 
-        <p style="margin-top: 30px; font-size: 0.8em; font-weight: bold; color: #1e3a5f;">Спасибо за внимание!</p>
+        <p style="margin-top: 25px; font-size: 0.8em; font-weight: bold; color: #1e3a5f;">Спасибо за внимание!</p>
       </section>
 
     </div>
