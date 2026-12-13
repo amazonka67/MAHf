@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Презентация: Веб-гид Илишевского района</title>
   
-  <!-- Шрифт -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Иконки -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Библиотека для презентаций (Reveal.js) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/simple.min.css" id="theme">
 
@@ -24,7 +21,6 @@
     .reveal h1 { font-size: 1.8em; color: #1e3a5f; line-height: 1.2; }
     .reveal h2 { font-size: 1.6em; color: #1e3a5f; margin-bottom: 20px; }
     
-    /* Уменьшили основной шрифт и отступы, чтобы точно всё влезало */
     .reveal p, .reveal li { font-size: 0.8em; color: #333; line-height: 1.4; }
     .reveal ul { display: block; margin-left: 1.5em; }
     .reveal li { margin-bottom: 10px; }
@@ -38,25 +34,6 @@
     
     .tech-icons { display: flex; justify-content: space-around; margin-top: 20px; font-size: 0.8em; font-weight: bold; color: #555; }
     .tech-icons i { font-size: 3em; margin-bottom: 10px; display: block; }
-
-    /* Жесткие настройки для сохранения в PDF без обрезки */
-    @media print {
-      @page {
-        size: landscape;
-        margin: 0;
-      }
-      html, body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-      .reveal .slides section {
-        page-break-after: always !important;
-        page-break-inside: avoid !important;
-        height: 100vh !important;
-        width: 100vw !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -182,13 +159,8 @@
       progress: true,
       center: true,
       slideNumber: true,
-      
-      // ВОТ ОНО - АВТОМАТИЧЕСКОЕ МАСШТАБИРОВАНИЕ
       width: 960,
-      height: 700,
-      margin: 0.1,
-      minScale: 0.2,
-      maxScale: 1.5
+      height: 700
     });
   </script>
 </body>
