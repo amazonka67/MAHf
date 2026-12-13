@@ -213,6 +213,11 @@
       z-index: 1001;
     }
 
+    /* Скрываем логотип и флаг внизу карты */
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+
     @media (max-width: 700px) {
       body { flex-direction: column; height: 100vh; overflow: hidden; }
       #sidebar { width: 100%; flex: 1; border-right: none; }
@@ -388,17 +393,16 @@
         id: "minnullin_museum", 
         name: "Музей Р. М. Миннулина", 
         category: "museum", 
-        description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина.", 
-        address: "д. Шамметово", 
-        coords: [55.5882, 54.1265], 
-        searchQuery: "Музей Миннулина Шамметово",
-        customUrl: null
+        description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина, расположен на его родине — в деревне Шамметово (Аккузевский сельсовет).", 
+        address: "д. Шамметово, Илишевский район", 
+        coords: [55.5882, 54.1265],
+        searchQuery: "Музей Роберта Миннуллина, деревня Шамметово, Илишевский район, Республика Башкортостан",
+        customUrl: "https://yandex.ru/maps/?text=Музей%20Роберта%20Миннуллина%2C%20деревня%20Шамметово%2C%20Илишевский%20район%2C%20Республика%20Башкортостан"
       }
     ];
 
     const map = L.map('map').setView([55.6, 54.3], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors',
       maxZoom: 19
     }).addTo(map);
 
