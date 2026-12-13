@@ -329,13 +329,31 @@
       updateUI();
     }
 
-    // ФУНКЦИЯ ОЗВУЧКИ (АУДИОГИД)
+    // ОБНОВЛЕННАЯ ФУНКЦИЯ ОЗВУЧКИ (Убирает кавычки, ставит мягкий голос)
     function speakText(text) {
-      // Останавливаем предыдущую озвучку, если она была
       window.speechSynthesis.cancel(); 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ru-RU'; // Русский язык
-      utterance.rate = 1.0;     // Скорость (1 - нормальная)
+      
+      // Очищаем текст от кавычек, тире и скобок
+      let cleanText = text.replace(/["'«»()\-—]/g, ' ');
+      
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'ru-RU'; 
+      utterance.rate = 0.9; 
+      utterance.pitch = 1.1; 
+
+      // Ищем лучший женский голос
+      const voices = window.speechSynthesis.getVoices();
+      const ruVoices = voices.filter(v => v.lang.includes('ru'));
+      
+      const bestVoice = ruVoices.find(v => v.name.includes('Milena')) || 
+                        ruVoices.find(v => v.name.includes('Google')) || 
+                        ruVoices.find(v => v.name.includes('Alena')) || 
+                        ruVoices[0];
+
+      if (bestVoice) {
+        utterance.voice = bestVoice;
+      }
+
       window.speechSynthesis.speak(utterance);
     }
 
@@ -487,10 +505,8 @@
             const lat = position.coords.latitude;
             const lng = position.coords.longitude;
             
-            // Центрируем карту на пользователе
             map.setView([lat, lng], 13);
             
-            // Ставим синий маркер (или круг)
             L.circleMarker([lat, lng], {
               radius: 8,
               fillColor: '#2980b9',
