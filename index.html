@@ -189,16 +189,12 @@
     
     #map { flex: 1; width: 100%; }
     
-    /* ИСПРАВЛЕНИЕ ДЛЯ ВСПЛЫВАЮЩИХ ОКОШЕК */
     .leaflet-popup-content { 
       font-family: 'Manrope', sans-serif; 
       font-size: 0.88rem; 
       line-height: 1.45; 
-      max-height: 45vh; /* Ограничиваем высоту, чтобы окошко не было больше экрана */
-      overflow-y: auto; /* Разрешаем прокрутку внутри окошка, если текст длинный */
       padding-right: 5px;
     }
-    /* Прячем полосу прокрутки для красоты */
     .leaflet-popup-content::-webkit-scrollbar { display: none; }
     .leaflet-popup-content strong { font-size: 1rem; display: block; margin-top: 8px; }
 
@@ -418,7 +414,6 @@
           </div>
         ` : '';
 
-        // ДОБАВЛЕНЫ НАСТРОЙКИ autoPanPadding, ЧТОБЫ ОКНО НЕ ПРЯТАЛОСЬ ЗА ПАНЕЛЬЮ SAFARI
         markers[index].bindPopup(`
           <span style="background:${cat.color}; color:#fff; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
             ${cat.label}
@@ -427,7 +422,7 @@
           <em style="color:#888; font-style:normal; font-size:0.82rem;">${place.address}</em><br><br>
           ${place.description}
           ${directionsHtml}
-          <div class="actions-row">
+          <div class="actions-row" style="margin-bottom: 5px;">
             <a href="${routeLink}" target="_blank" class="route-btn"><i class="fa-solid fa-route"></i> Маршрут</a>
             <button class="speak-btn" onclick="event.stopPropagation(); speakText('${place.id}')">
               <i class="fa-solid fa-volume-high"></i> Слушать
@@ -435,8 +430,10 @@
             ${visitBtnHtml}
           </div>
         `, {
-          autoPanPaddingTopLeft: [20, 20],
-          autoPanPaddingBottomRight: [20, 130] // Оставляем 130px снизу, чтобы панель Safari не перекрывала кнопки
+          maxHeight: 200, // ЖЕСТКО ОГРАНИЧИВАЕМ ВЫСОТУ ПОПАПА (200 пикселей)
+          autoPan: true,
+          autoPanPaddingTopLeft: [10, 10],
+          autoPanPaddingBottomRight: [10, 60] // Отступ снизу для панели Safari
         });
       });
 
