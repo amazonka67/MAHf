@@ -189,13 +189,15 @@
     
     #map { flex: 1; width: 100%; }
     
-    .leaflet-popup-content { 
-      font-family: 'Manrope', sans-serif; 
-      font-size: 0.88rem; 
-      line-height: 1.45; 
+    /* ЖЕСТКОЕ ОГРАНИЧЕНИЕ ДЛЯ SAFARI, ЧТОБЫ ОКНО БЫЛО МАЛЕНЬКИМ И С ПРОКРУТКОЙ */
+    .leaflet-popup-content {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      max-height: 250px !important; /* Жестко 250px */
+      overflow-y: auto !important;  /* Включаем скролл */
       padding-right: 5px;
     }
-    .leaflet-popup-content::-webkit-scrollbar { display: none; }
     .leaflet-popup-content strong { font-size: 1rem; display: block; margin-top: 8px; }
 
     #map-toggle {
@@ -216,7 +218,6 @@
       z-index: 1001;
     }
 
-    /* Кнопка "Где я" */
     .locate-btn {
       position: absolute;
       top: 80px;
@@ -257,7 +258,7 @@
         background: #fff;
         overflow: hidden;
       }
-      #map-container.expanded { height: 60vh; }
+      #map-container.expanded { height: 65vh; } /* Чуть увеличили высоту карты на телефоне */
       #map-toggle { display: flex; }
       #sidebar h1 { font-size: 1rem; padding: 12px 15px; }
       #filters { padding: 8px; }
@@ -280,7 +281,6 @@
   </div>
 
   <div id="map-container">
-    <!-- Кнопка Геолокации -->
     <div class="locate-btn" id="locate-btn" title="Показать мое местоположение">
       <i class="fa-solid fa-crosshairs"></i>
     </div>
@@ -308,13 +308,13 @@
       { id: "memorial_bazitamak", name: "Мемориал «Скорбящая мать»", category: "monument", description: "Обелиск в селе Базитамак, посвящённый памяти погибших в Великой Отечественной войне.", address: "с. Базитамак", coords: [55.6474, 54.5361], searchQuery: "", customUrl: "https://yandex.ru/maps/org/memorial_skorbyashchaya_mat/174454110259/?ll=54.313319%2C55.445293&mode=search&rtext=~55.647400%2C54.536100&rtt=auto&ruri=~&sctx=ZAAAAAgBEAAaKAoSCWdl%2B5C3%2BktAEVJgAUwZXktAEhIJeekmMQgs4D8RmFEst7Qa3T8iBgABAgMEBSgKOABAgYsGSAFiPHJlbGV2X3Bpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzPXBpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzX2ZtbF92M2oCcnWdAc3MzD2gAQCoAQC9AWH9exfCAQav4ODD%2BAOCAj%2FQnNC10LzQvtGA0LjQsNC7INCh0LrQvtGA0LHRj9GJ0LDRjyDQvNCw0YLRjCDQkdCw0LfQuNGC0LDQvNCw0LqKAgCSAgYxMjU1OTWaAgxkZXNrdG9wLW1hcHM%3D&sll=54.313319%2C55.445293&sspn=0.025144%2C0.008447&text=Мемориал%20Скорбящая%20мать%20Базитамак&z=15.53" },
       { id: "andreevka_church", name: "Церковь Иоанна Предтечи", category: "temple", description: "Единственная постоянно действующая церковь на Илишевской земле. Каменный храм начали возводить в начале XIX века.", address: "с. Андреевка, ул. Советская, 45", coords: [55.6963, 54.3887], searchQuery: "Церковь Иоанна Предтечи Андреевка", customUrl: null },
       { id: "tatysh_lake", name: "Озеро Татыш", category: "nature", description: "Одно из крупнейших и древнейших озёр северо-запада Башкирии, памятник природы с 1965 года.", address: "окрестности с. Старотатышево", coords: [55.7407, 54.2084], searchQuery: "Озеро Татыш Старотатышево", customUrl: null },
-      { id: "pine_forest", name: "Реликтовый сосновый бор", category: "nature", description: "Сосновый бор вдоль реки Белой у деревни Восток. Возраст некоторых деревьев превышает 150 лет.", address: "д. Восток", coords: [55.6308, 54.6341], searchQuery: "", directions: "Доехать до деревни Восток. Бор начинается сразу за крайними домами деревни, вдоль берега реки Белой (двигаться на север).", customUrl: null },
+      { id: "pine_forest", name: "Реликтовый сосновый бор", category: "nature", description: "Сосновый бор вдоль реки Белой у деревни Восток. Возраст некоторых деревьев превышает 150 лет.", address: "д. Восток", coords: [55.6308, 54.6341], searchQuery: "", directions: "Доехать до деревни Восток. Бор начинается сразу за крайними домами деревни, вдоль берега реки Белой.", customUrl: null },
       { id: "salkyn_spring", name: "Родник «Салкын чишма»", category: "nature", description: "Известный родник с чистой, мягкой водой. Местные жители считают воду целебной. В 2015 году родник благоустроили.", address: "близ с. Урметово", coords: [55.3000, 54.2200], searchQuery: "Родник Салкын чишма Урметово", customUrl: null },
-      { id: "peter_tau", name: "Городище Петер-Тау", category: "archeology", description: "Археологический памятник середины 1-го тысячелетия до н. э. Расположен в устье реки Сюнь.", address: "окрестности д. Верхнее Юлдашево", coords: [55.6867, 54.2710], searchQuery: "", directions: "Доехать до деревни Верхнее Юлдашево. От деревни двигаться на юг по грунтовой дороге в сторону устья реки Сюнь (около 2,5 км). Городище находится на возвышенности у слияния рек.", customUrl: null },
-      { id: "khan_cemetery", name: "Ханское кладбище", category: "archeology", description: "Старинное кладбище, связанное с легендами о ханских захоронениях.", address: "возле д. Кипчаково", coords: [55.5806, 54.0775], searchQuery: "", directions: "Доехать до деревни Кипчаково. Кладбище расположено на юго-западной окраине деревни, за старым мостом через ручей.", customUrl: null },
-      { id: "iteevo_sites", name: "Стоянки первобытных людей", category: "archeology", description: "Археологические памятники каменного века около села Итеево.", address: "окрестности с. Итеево", coords: [55.5226, 54.4561], searchQuery: "", directions: "Доехать до села Итеево. На восточной окраине села повернуть на грунтовую дорогу к реке. Памятники расположены на первой надпойменной террасе.", customUrl: null },
+      { id: "peter_tau", name: "Городище Петер-Тау", category: "archeology", description: "Археологический памятник середины 1-го тысячелетия до н. э. Расположен в устье реки Сюнь.", address: "окрестности д. Верхнее Юлдашево", coords: [55.6867, 54.2710], searchQuery: "", directions: "Доехать до деревни Верхнее Юлдашево. От деревни двигаться на юг по грунтовой дороге в сторону устья реки Сюнь (около 2,5 км). Городище на возвышенности.", customUrl: null },
+      { id: "khan_cemetery", name: "Ханское кладбище", category: "archeology", description: "Старинное кладбище, связанное с легендами о ханских захоронениях.", address: "возле д. Кипчаково", coords: [55.5806, 54.0775], searchQuery: "", directions: "Доехать до деревни Кипчаково. Кладбище на юго-западной окраине деревни, за старым мостом.", customUrl: null },
+      { id: "iteevo_sites", name: "Стоянки первобытных людей", category: "archeology", description: "Археологические памятники каменного века около села Итеево.", address: "окрестности с. Итеево", coords: [55.5226, 54.4561], searchQuery: "", directions: "Доехать до села Итеево. На восточной окраине повернуть на грунтовую дорогу к реке. Памятники на первой террасе.", customUrl: null },
       { id: "yabalakovo_mausoleum", name: "Семейный мавзолей", category: "monument", description: "Историко-культурный объект в селе Ябалаково. Входит в экскурсионные маршруты по району.", address: "с. Ябалаково", coords: [55.6676, 54.2367], searchQuery: "село Ябалаково Илишевский район", customUrl: null },
-      { id: "minnullin_museum", name: "Музей Р. М. Миннулина", category: "museum", description: "Музей заслуженного работника культуры Башкортостана и Татарстана, поэта Р. М. Миннулина, расположен на его родине — в деревне Шамметово (Аккузевский сельсовет).", address: "д. Шамметово, Илишевский район", coords: [55.5882, 54.1265], searchQuery: "Музей Роберта Миннуллина, деревня Шамметово, Илишевский район", customUrl: "https://yandex.ru/maps/?text=Музей%20Роберта%20Миннуллина%2C%20деревня%20Шамметово%2C%20Илишевский%20район%2C%20Республика%20Башкортостан" }
+      { id: "minnullin_museum", name: "Музей Р. М. Миннулина", category: "museum", description: "Музей заслуженного работника культуры, поэта Р. М. Миннулина, расположен на его родине — в деревне Шамметово.", address: "д. Шамметово, Илишевский район", coords: [55.5882, 54.1265], searchQuery: "Музей Роберта Миннуллина, деревня Шамметово", customUrl: "https://yandex.ru/maps/?text=Музей%20Роберта%20Миннуллина%2C%20деревня%20Шамметово%2C%20Илишевский%20район%2C%20Республика%20Башкортостан" }
     ];
 
     const map = L.map('map').setView([55.6, 54.3], 10);
@@ -414,6 +414,7 @@
           </div>
         ` : '';
 
+        // autoPanPaddingBottomRight жестко сдвигает карту вверх на телефоне
         markers[index].bindPopup(`
           <span style="background:${cat.color}; color:#fff; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
             ${cat.label}
@@ -430,10 +431,10 @@
             ${visitBtnHtml}
           </div>
         `, {
-          maxHeight: 200, // ЖЕСТКО ОГРАНИЧИВАЕМ ВЫСОТУ ПОПАПА (200 пикселей)
+          maxHeight: 250, // Жесткий лимит высоты
           autoPan: true,
           autoPanPaddingTopLeft: [10, 10],
-          autoPanPaddingBottomRight: [10, 60] // Отступ снизу для панели Safari
+          autoPanPaddingBottomRight: [10, 200] // Отталкиваем карту на 200 пикселей вверх от низа
         });
       });
 
@@ -523,31 +524,17 @@
 
     updateUI();
     
-    // ЛОГИКА КНОПКИ ГЕОЛОКАЦИИ
     document.getElementById('locate-btn').addEventListener('click', () => {
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (position) => {
             const lat = position.coords.latitude;
             const lng = position.coords.longitude;
-            
             map.setView([lat, lng], 13);
-            
-            L.circleMarker([lat, lng], {
-              radius: 8,
-              fillColor: '#2980b9',
-              color: '#fff',
-              weight: 2,
-              opacity: 1,
-              fillOpacity: 1
-            }).addTo(map).bindPopup("Вы находитесь здесь").openPopup();
+            L.circleMarker([lat, lng], { radius: 8, fillColor: '#2980b9', color: '#fff', weight: 2, opacity: 1, fillOpacity: 1 }).addTo(map).bindPopup("Вы находитесь здесь").openPopup();
           },
-          () => {
-            alert("Не удалось определить местоположение. Разрешите доступ к GPS в настройках браузера.");
-          }
+          () => { alert("Не удалось определить местоположение."); }
         );
-      } else {
-        alert("Ваш браузер не поддерживает геолокацию.");
       }
     });
 
