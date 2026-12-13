@@ -22,20 +22,21 @@
     .reveal h1, .reveal h2, .reveal h3 { font-family: 'Manrope', sans-serif; text-transform: none; font-weight: 800; }
     
     .reveal h1 { font-size: 1.8em; color: #1e3a5f; line-height: 1.2; }
-    .reveal h2 { font-size: 1.8em; color: #1e3a5f; margin-bottom: 30px; }
-    .reveal p, .reveal li { font-size: 0.9em; color: #333; line-height: 1.5; }
+    .reveal h2 { font-size: 1.6em; color: #1e3a5f; margin-bottom: 20px; }
+    
+    /* Уменьшили основной шрифт и отступы, чтобы точно всё влезало */
+    .reveal p, .reveal li { font-size: 0.8em; color: #333; line-height: 1.4; }
+    .reveal ul { display: block; margin-left: 1.5em; }
+    .reveal li { margin-bottom: 10px; }
     
     .highlight { color: #e67e22; font-weight: bold; }
     .blue-text { color: #2980b9; font-weight: bold; }
     
-    .reveal ul { display: block; margin-left: 2em; }
-    .reveal li { margin-bottom: 15px; }
-    
-    .icon-box { font-size: 3em; color: #1e3a5f; margin: 20px 0; }
+    .icon-box { font-size: 3em; color: #1e3a5f; margin: 15px 0; }
     .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center; }
-    .title-sub { font-size: 0.6em; color: #666; margin-top: 20px; font-weight: 600; }
+    .title-sub { font-size: 0.6em; color: #666; margin-top: 15px; font-weight: 600; }
     
-    .tech-icons { display: flex; justify-content: space-around; margin-top: 30px; font-size: 0.8em; font-weight: bold; color: #555; }
+    .tech-icons { display: flex; justify-content: space-around; margin-top: 20px; font-size: 0.8em; font-weight: bold; color: #555; }
     .tech-icons i { font-size: 3em; margin-bottom: 10px; display: block; }
 
     /* Жесткие настройки для сохранения в PDF без обрезки */
@@ -66,11 +67,11 @@
       <section>
         <div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
         <h1>Интерактивный веб-гид</h1>
-        <h3 style="color: #1e3a5f; font-size: 1.4em; margin-top: 15px; font-weight: 700;">
+        <h3 style="color: #1e3a5f; font-size: 1.3em; margin-top: 15px; font-weight: 700;">
           «Достопримечательности<br>Илишевского района»
         </h3>
         <p class="title-sub">Проект по созданию цифровой туристической карты</p>
-        <p style="margin-top: 40px; font-size: 0.6em;">Автор: <strong>Сабиров Ильдар</strong></p>
+        <p style="margin-top: 30px; font-size: 0.6em;">Автор: <strong>Сабиров Ильдар</strong></p>
       </section>
 
       <!-- СЛАЙД 2: Проблема -->
@@ -83,7 +84,7 @@
             <p>❌ Туристам и местным жителям сложно быстро найти информацию о том, куда поехать.</p>
           </div>
           <div>
-            <i class="fa-solid fa-location-crosshairs" style="font-size: 7em; color: #e74c3c; opacity: 0.5;"></i>
+            <i class="fa-solid fa-location-crosshairs" style="font-size: 6em; color: #e74c3c; opacity: 0.5;"></i>
           </div>
         </div>
       </section>
@@ -91,7 +92,7 @@
       <!-- СЛАЙД 3: Цель и задачи -->
       <section>
         <h2>Цель и задачи</h2>
-        <p style="color: #2980b9; font-weight: bold; margin-bottom: 20px;">Цель: Создать удобный цифровой гид для туристов и жителей района.</p>
+        <p style="color: #2980b9; font-weight: bold; margin-bottom: 15px;">Цель: Создать удобный цифровой гид для туристов и жителей района.</p>
         <ul>
           <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Собрать исторические данные и точные координаты 12 объектов.</li>
           <li><i class="fa-solid fa-check" style="color: #27ae60;"></i> Разработать дизайн и интерфейс интерактивной карты.</li>
@@ -104,14 +105,14 @@
       <section>
         <h2>Функционал приложения</h2>
         <p>Сайт объединяет <span class="highlight">12 ключевых мест</span>: от музея М. Гареева до городища Петер-Тау.</p>
-        <div style="background: #f5f5f5; padding: 20px; border-radius: 15px; margin-top: 20px;">
-          <p style="margin-bottom: 10px;"><strong>Удобная навигация по категориям:</strong></p>
+        <div style="background: #f5f5f5; padding: 15px; border-radius: 15px; margin-top: 15px;">
+          <p style="margin-bottom: 10px;"><strong>Навигация по категориям:</strong></p>
           <span style="color: #8e44ad; font-weight: bold;">🏛 Музеи</span> | 
           <span style="color: #e67e22; font-weight: bold;">🗿 Памятники</span> | 
           <span style="color: #27ae60; font-weight: bold;">🌳 Природа</span> | 
           <span style="color: #2980b9; font-weight: bold;">⛪ Храмы</span> | 
           <span style="color: #8b4513; font-weight: bold;">⛏ Археология</span>
-          <p style="margin-top: 15px; font-size: 0.8em;">Нажав на кнопку фильтра, пользователь оставляет на карте только нужные объекты.</p>
+          <p style="margin-top: 10px; font-size: 0.75em;">Фильтры оставляют на карте только нужные объекты.</p>
         </div>
       </section>
 
@@ -120,34 +121,34 @@
         <h2>Навигация в один клик</h2>
         <div class="grid-2">
           <div style="text-align: left;">
-            <p>📍 Кнопка <strong>«Построить маршрут»</strong> открывает Яндекс.Карты, где маршрут уже проложен от текущего местоположения пользователя.</p>
-            <p>🌲 Для «диких» мест (городищ в лесу) маршрут строится до ближайшего села, а в карточке выдается <strong>текстовая инструкция</strong>, как пройти дальше.</p>
-            <p>🏢 Для известных объектов зашиты точные ссылки, чтобы навигатор не ошибался.</p>
+            <p>📍 Кнопка <strong>«Маршрут»</strong> открывает Яндекс.Карты с готовым путем от вашего местоположения.</p>
+            <p>🌲 Для «диких» мест маршрут строится до ближайшего села, а в карточке выдается <strong>текстовая инструкция</strong>.</p>
+            <p>🏢 Для сложных объектов зашиты точные ссылки на организации.</p>
           </div>
           <div>
-            <i class="fa-solid fa-route" style="font-size: 7em; color: #27ae60; opacity: 0.7;"></i>
+            <i class="fa-solid fa-route" style="font-size: 6em; color: #27ae60; opacity: 0.7;"></i>
           </div>
         </div>
       </section>
 
-      <!-- СЛАЙД 6: Геймификация и Мобильность (СОКРАЩЕННЫЙ ТЕКСТ) -->
+      <!-- СЛАЙД 6: Геймификация и Мобильность -->
       <section>
         <h2>Геймификация и мобильность</h2>
         <div class="grid-2">
           <div style="text-align: left;">
             <p>🏆 <strong>Кнопка «Я здесь был»</strong>: сохранение прогресса посещений вверху экрана.</p>
             <p>📱 <strong>Мобильность</strong>: на телефоне карта сворачивается в нижнюю панель, чтобы не мешать чтению.</p>
-            <p>🔋 Не требует установки сторонних приложений.</p>
+            <p>🔋 Не требует установки приложений.</p>
           </div>
           <div>
-            <i class="fa-solid fa-mobile-screen-button" style="font-size: 6em; color: #2980b9; opacity: 0.7;"></i>
+            <i class="fa-solid fa-mobile-screen-button" style="font-size: 5em; color: #2980b9; opacity: 0.7;"></i>
           </div>
         </div>
       </section>
 
       <!-- СЛАЙД 7: Итоги и технологии -->
       <section>
-        <h1 style="font-size: 2em;">Итоги проекта</h1>
+        <h1 style="font-size: 1.8em;">Итоги проекта</h1>
         
         <div class="tech-icons">
           <div><i class="fa-brands fa-html5" style="color: #e34f26;"></i>HTML5</div>
@@ -156,17 +157,17 @@
           <div><i class="fa-solid fa-map" style="color: #2980b9;"></i>Leaflet</div>
         </div>
 
-        <p style="margin-top: 40px;">Сайт работает 24/7 и доступен по ссылке:</p>
+        <p style="margin-top: 30px;">Сайт доступен по ссылке:</p>
         <p style="font-size: 0.6em; word-break: break-all; color: #2980b9;">
           https://amazonka67.github.io/MAHf/
         </p>
         
-        <div style="margin-top: 30px;">
-          <p><strong>Планы на развитие:</strong></p>
-          <p style="font-size: 0.7em;">Добавление системы отзывов и масштабирование проекта на все районы Республики Башкортостан.</p>
+        <div style="margin-top: 20px;">
+          <p style="font-size: 0.9em;"><strong>Планы на развитие:</strong></p>
+          <p style="font-size: 0.75em;">Добавление отзывов и масштабирование на все районы Башкортостана.</p>
         </div>
 
-        <p style="margin-top: 40px; font-size: 0.8em; font-weight: bold; color: #1e3a5f;">Спасибо за внимание!</p>
+        <p style="margin-top: 30px; font-size: 0.8em; font-weight: bold; color: #1e3a5f;">Спасибо за внимание!</p>
       </section>
 
     </div>
@@ -180,7 +181,14 @@
       controls: true,
       progress: true,
       center: true,
-      slideNumber: true
+      slideNumber: true,
+      
+      // ВОТ ОНО - АВТОМАТИЧЕСКОЕ МАСШТАБИРОВАНИЕ
+      width: 960,
+      height: 700,
+      margin: 0.1,
+      minScale: 0.2,
+      maxScale: 1.5
     });
   </script>
 </body>
